@@ -1,0 +1,1138 @@
+/* ============================================
+   VARIABLES Y RESET
+   ============================================ */
+:root {
+    --gold: #C4973A;
+    --gold-light: #E8C97A;
+    --gold-dim: #8A6A28;
+    --obsidian: #0A0806;
+    --obsidian-2: #13100C;
+    --obsidian-3: #1E1912;
+    --obsidian-4: #2A231A;
+    --stone: #B8AA96;
+    --stone-dim: #6B5F4E;
+    --cream: #F0E6D3;
+    --text-light: #E8DDD0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background-color: var(--obsidian);
+    color: var(--stone);
+    font-family: 'Lora', Georgia, serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+    min-height: 100vh;
+}
+
+button { font-family: inherit; cursor: pointer; }
+img { display: block; max-width: 100%; }
+input, select { font-family: inherit; }
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--obsidian-4); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+select { appearance: none; -webkit-appearance: none; }
+
+/* ============================================
+   FUENTES UTILITARIAS
+   ============================================ */
+.font-display { font-family: 'Playfair Display', Georgia, serif; }
+.font-body    { font-family: 'Lora', Georgia, serif; }
+.font-mono    { font-family: 'DM Mono', monospace; }
+
+/* ============================================
+   HEADER
+   ============================================ */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(10, 8, 6, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--obsidian-4);
+}
+
+.header-inner {
+    max-width: 1152px;
+    margin: 0 auto;
+    padding: 0 20px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--gold);
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+.logo span { color: var(--gold-light); }
+
+.nav {
+    display: flex;
+    gap: 28px;
+}
+.nav button {
+    font-family: 'Lora', serif;
+    font-size: 0.875rem;
+    letter-spacing: 0.02em;
+    color: var(--stone);
+    background: transparent;
+    border: none;
+    padding: 0;
+    transition: color 0.3s;
+}
+.nav button:hover { color: var(--gold-light); }
+
+.cart-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--obsidian-4);
+    color: var(--stone);
+    background: transparent;
+    transition: border-color 0.3s;
+}
+.cart-btn:hover { border-color: var(--gold-dim); }
+.cart-btn svg { width: 20px; height: 20px; transition: color 0.3s; }
+.cart-btn:hover svg { color: var(--gold-light); }
+.cart-btn .count { font-family: 'DM Mono', monospace; font-size: 0.875rem; }
+.cart-btn .badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.1); }
+}
+
+@media (max-width: 768px) {
+    .nav { display: none; }
+}
+
+/* ============================================
+   DIVIDER DORADO
+   ============================================ */
+.gold-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 4px 0;
+}
+.gold-divider .line-l {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(196, 151, 58, 0.27));
+}
+.gold-divider .line-r {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to left, transparent, rgba(196, 151, 58, 0.27));
+}
+.gold-divider .dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--gold);
+}
+
+/* ============================================
+   MAIN - CONTENEDOR GENERAL
+   ============================================ */
+main { display: block; }
+
+.container {
+    max-width: 1152px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* ============================================
+   VISTA CATÁLOGO - HERO
+   ============================================ */
+.hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    background: linear-gradient(135deg, var(--obsidian-3) 0%, #0D0B08 100%);
+    border: 1px solid var(--obsidian-4);
+    margin-bottom: 40px;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 80% 50%, var(--gold) 0%, transparent 60%);
+    opacity: 0.2;
+}
+
+.hero-content {
+    position: relative;
+    padding: 48px 32px;
+    max-width: 640px;
+}
+@media (min-width: 768px) {
+    .hero-content { padding: 64px 56px; }
+}
+
+.hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--cream);
+    margin-bottom: 16px;
+}
+@media (min-width: 768px) {
+    .hero-title { font-size: 3rem; }
+}
+
+.hero-text {
+    margin-top: 16px;
+    font-size: 0.875rem;
+    line-height: 1.7;
+    color: var(--stone);
+}
+
+/* ============================================
+   FILTROS
+   ============================================ */
+.filters-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.filter-btn {
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-family: 'Lora', serif;
+    font-size: 0.875rem;
+    background: var(--obsidian-2);
+    color: var(--stone);
+    border: 1px solid var(--obsidian-4);
+    transition: all 0.3s;
+}
+.filter-btn:hover { border-color: var(--gold-dim); }
+
+.filter-btn.active {
+    background: var(--gold);
+    color: var(--obsidian);
+    border-color: var(--gold);
+    font-weight: 600;
+}
+
+.filters-row.small { margin-bottom: 32px; }
+
+.filter-btn.small {
+    padding: 4px 12px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    background: transparent;
+    color: var(--stone-dim);
+}
+.filter-btn.small.active {
+    background: var(--obsidian-4);
+    color: var(--gold-light);
+    border-color: rgba(196, 151, 58, 0.33);
+    font-weight: 400;
+}
+
+/* ============================================
+   GRID DE PRODUCTOS
+   ============================================ */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+@media (min-width: 768px) {
+    .products-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 1024px) {
+    .products-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+.empty-state {
+    padding: 80px 0;
+    text-align: center;
+    color: var(--stone-dim);
+}
+.empty-state p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+}
+
+/* ============================================
+   CARD DE PRODUCTO
+   ============================================ */
+.product-card {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--obsidian-4);
+    background: var(--obsidian-2);
+    cursor: pointer;
+    transition: all 0.3s;
+}
+.product-card:hover {
+    border-color: rgba(196, 151, 58, 0.33);
+    transform: translateY(-2px);
+}
+
+.product-card-img {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+}
+.product-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+.product-card:hover .product-card-img img { transform: scale(1.06); }
+
+.product-card-img .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(10, 8, 6, 0.8) 0%, transparent 50%);
+    opacity: 0.4;
+    transition: opacity 0.3s;
+}
+.product-card:hover .product-card-img .overlay { opacity: 1; }
+
+.engrave-tag {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: rgba(196, 151, 58, 0.2);
+    color: var(--gold-light);
+    border: 1px solid rgba(196, 151, 58, 0.33);
+}
+
+.product-card-info { padding: 16px; }
+
+.product-card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-light);
+    line-height: 1.3;
+    margin-bottom: 8px;
+}
+
+.product-card-mats {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.mat-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+.mat-badge.plata { background: rgba(68, 64, 60, 0.4); color: #d6d3d1; }
+.mat-badge.oro   { background: rgba(113, 63, 18, 0.4); color: #facc15; }
+
+.product-card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.product-price {
+    font-family: 'DM Mono', monospace;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--gold);
+}
+
+.btn-customize {
+    font-family: 'Lora', serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--gold);
+    transition: all 0.3s;
+}
+.product-card:hover .btn-customize {
+    background: var(--gold);
+    color: var(--obsidian);
+}
+
+/* ============================================
+   STRIP DE PROCESO
+   ============================================ */
+.process-strip {
+    margin-top: 64px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+@media (min-width: 768px) {
+    .process-strip { grid-template-columns: repeat(4, 1fr); }
+}
+
+.process-step {
+    padding: 16px;
+    border-radius: 12px;
+    text-align: center;
+    background: var(--obsidian-2);
+    border: 1px solid var(--obsidian-4);
+}
+.process-icon {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+    color: var(--gold);
+}
+.process-label {
+    font-family: 'Lora', serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-light);
+}
+.process-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--stone-dim);
+    margin-top: 2px;
+}
+
+/* ============================================
+   VISTA PRODUCTO
+   ============================================ */
+.product-view {
+    max-width: 1024px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.back-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 32px;
+    font-family: 'Lora', serif;
+    font-size: 0.875rem;
+    color: var(--stone-dim);
+    background: transparent;
+    border: none;
+    padding: 0;
+    transition: color 0.3s;
+}
+.back-btn:hover { color: var(--gold-light); }
+.back-btn svg { width: 16px; height: 16px; }
+
+.product-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+}
+@media (min-width: 768px) {
+    .product-layout { grid-template-columns: 1fr 1fr; }
+}
+
+.product-main-img {
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--obsidian-2);
+    aspect-ratio: 1;
+    margin-bottom: 12px;
+}
+.product-main-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.product-thumbs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+.product-thumb {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--obsidian-4);
+    background: var(--obsidian-2);
+    aspect-ratio: 1;
+    cursor: pointer;
+}
+.product-thumb:first-child { border-color: var(--gold); }
+.product-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+.product-thumb:hover img { opacity: 1; }
+
+.product-category-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--stone-dim);
+    margin-bottom: 8px;
+}
+
+.product-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--cream);
+    margin-bottom: 8px;
+}
+
+.product-desc {
+    font-size: 0.875rem;
+    line-height: 1.7;
+    color: var(--stone);
+    margin-bottom: 20px;
+}
+
+.config-block {
+    margin-top: 20px;
+    margin-bottom: 16px;
+}
+
+.config-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--stone-dim);
+    margin-bottom: 12px;
+}
+
+.material-btns {
+    display: flex;
+    gap: 12px;
+}
+.material-btn {
+    flex: 1;
+    padding: 12px;
+    border-radius: 12px;
+    font-family: 'Lora', serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    background: transparent;
+    border: 1px solid var(--obsidian-4);
+    color: var(--stone-dim);
+    transition: all 0.3s;
+}
+.material-btn:hover { border-color: var(--gold-dim); }
+.material-btn.active {
+    background: rgba(196, 151, 58, 0.08);
+    border-color: var(--gold);
+    color: var(--gold-light);
+}
+.material-surcharge {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--stone-dim);
+    margin-top: 2px;
+}
+
+.select-wrap { position: relative; }
+
+.styled-select,
+.styled-input {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 0.875rem;
+    background: var(--obsidian-2);
+    border: 1px solid var(--obsidian-4);
+    color: var(--text-light);
+    transition: border-color 0.3s;
+}
+.styled-select:focus,
+.styled-input:focus {
+    outline: none;
+    border-color: var(--gold-dim);
+}
+
+.select-arrow {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
+}
+
+.engraving-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+.engraving-count {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--stone-dim);
+}
+.engraving-hint {
+    font-size: 0.75rem;
+    color: var(--stone-dim);
+    margin-top: 6px;
+}
+
+.total-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+.total-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.875rem;
+    color: var(--stone-dim);
+}
+.total-value {
+    font-family: 'DM Mono', monospace;
+    font-size: 1.875rem;
+    font-weight: 600;
+    color: var(--gold);
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 16px;
+    border-radius: 12px;
+    font-family: 'Lora', serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--gold);
+    color: var(--obsidian);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: all 0.3s;
+}
+.btn-primary:hover { background: var(--gold-light); }
+.btn-primary:active { transform: scale(0.97); }
+.btn-primary svg { width: 20px; height: 20px; }
+
+.fabrication-note {
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--stone-dim);
+    margin-top: 12px;
+}
+
+/* ============================================
+   CHECKOUT
+   ============================================ */
+.checkout-view {
+    max-width: 896px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.checkout-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.875rem;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 32px;
+}
+
+.checkout-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+}
+@media (min-width: 768px) {
+    .checkout-layout { grid-template-columns: 3fr 2fr; }
+}
+
+.checkout-col {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.checkout-card {
+    padding: 24px;
+    border-radius: 16px;
+    background: var(--obsidian-2);
+    border: 1px solid var(--obsidian-4);
+}
+
+.checkout-card-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+}
+
+.checkout-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.checkout-input {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-family: 'Lora', serif;
+    font-size: 0.875rem;
+    background: var(--obsidian);
+    border: 1px solid var(--obsidian-4);
+    color: var(--text-light);
+    transition: border-color 0.3s;
+}
+.checkout-input:focus {
+    outline: none;
+    border-color: var(--gold-dim);
+}
+.checkout-input.mono {
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.1em;
+}
+
+.checkout-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.ssl-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--stone-dim);
+}
+.ssl-note svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+.error-box {
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-family: 'Lora', serif;
+    font-size: 0.875rem;
+    color: #F87171;
+    background: rgba(255, 0, 0, 0.06);
+    border: 1px solid rgba(255, 0, 0, 0.19);
+}
+
+/* Resumen lateral */
+.summary-card {
+    padding: 24px;
+    border-radius: 16px;
+    background: var(--obsidian-2);
+    border: 1px solid var(--obsidian-4);
+    position: sticky;
+    top: 96px;
+}
+
+.summary-header {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+}
+
+.summary-product {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+.summary-product img {
+    width: 64px;
+    height: 64px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+.summary-product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-light);
+    line-height: 1.3;
+}
+.summary-product-detail {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--stone-dim);
+    margin-top: 4px;
+}
+.summary-engraving {
+    font-family: 'Lora', serif;
+    font-size: 0.75rem;
+    font-style: italic;
+    color: var(--gold);
+    margin-top: 2px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.875rem;
+    margin-bottom: 8px;
+}
+.summary-row .lbl { color: var(--stone-dim); }
+.summary-row .val { color: var(--stone); }
+.summary-row .val.free { color: var(--gold); }
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    margin-bottom: 20px;
+}
+.summary-total-label {
+    font-family: 'Lora', serif;
+    font-size: 0.875rem;
+    color: var(--stone);
+}
+.summary-total-value {
+    font-family: 'DM Mono', monospace;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--gold);
+}
+
+.btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   CONFIRMACIÓN
+   ============================================ */
+.confirmation-view {
+    max-width: 672px;
+    margin: 0 auto;
+    padding: 56px 20px;
+    text-align: center;
+}
+
+.check-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    background: linear-gradient(135deg, rgba(196, 151, 58, 0.13), rgba(196, 151, 58, 0.27));
+    border: 2px solid var(--gold);
+}
+.check-circle svg {
+    width: 40px;
+    height: 40px;
+    stroke: var(--gold);
+}
+
+.confirm-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+}
+
+.confirm-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.875rem;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 4px;
+}
+
+.confirm-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.875rem;
+    color: var(--stone-dim);
+    margin-bottom: 24px;
+}
+.confirm-meta span { color: var(--gold); }
+
+.order-card {
+    margin-top: 28px;
+    margin-bottom: 28px;
+    padding: 20px;
+    border-radius: 16px;
+    background: var(--obsidian-2);
+    border: 1px solid var(--obsidian-4);
+    display: flex;
+    gap: 16px;
+    text-align: left;
+}
+.order-card img {
+    width: 80px;
+    height: 80px;
+    border-radius: 12px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+.order-card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-light);
+}
+.order-card-detail {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--stone-dim);
+    margin-top: 4px;
+}
+.order-card-engraving {
+    font-family: 'Lora', serif;
+    font-size: 0.875rem;
+    font-style: italic;
+    color: var(--gold);
+    margin-top: 4px;
+}
+.order-card-price {
+    font-family: 'DM Mono', monospace;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--gold);
+    margin-top: 8px;
+}
+
+/* Tracker */
+.tracker-card {
+    padding: 24px;
+    border-radius: 16px;
+    background: var(--obsidian-2);
+    border: 1px solid var(--obsidian-4);
+    margin-bottom: 32px;
+}
+
+.tracker-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+}
+
+.tracker-steps {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+}
+
+.tracker-line {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--obsidian-4);
+}
+.tracker-line-progress {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: width 0.7s ease;
+}
+
+.tracker-step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 25%;
+    z-index: 1;
+}
+
+.tracker-dot {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--obsidian-3);
+    border: 2px solid var(--obsidian-4);
+    transition: all 0.4s;
+}
+.tracker-dot.done {
+    background: var(--gold);
+    border-color: var(--gold);
+}
+.tracker-dot.done svg {
+    width: 20px;
+    height: 20px;
+    stroke: var(--obsidian);
+}
+.tracker-dot .inner-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--obsidian-4);
+}
+
+.tracker-label {
+    font-family: 'Lora', serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-align: center;
+    line-height: 1.2;
+    color: var(--stone-dim);
+}
+.tracker-label.done { color: var(--text-light); }
+
+.tracker-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    text-align: center;
+    color: var(--stone-dim);
+}
+
+.tracker-note {
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--stone-dim);
+    margin-top: 24px;
+}
+
+.confirm-message {
+    font-family: 'Lora', serif;
+    font-size: 0.875rem;
+    color: var(--stone);
+    margin-bottom: 28px;
+}
+
+.btn-outline {
+    padding: 16px 32px;
+    border-radius: 12px;
+    font-family: 'Lora', serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    transition: all 0.3s;
+}
+.btn-outline:hover { background: rgba(196, 151, 58, 0.1); }
+.btn-outline:active { transform: scale(0.97); }
+
+/* ============================================
+   MODAL CARRITO
+   ============================================ */
+.cart-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 16px;
+}
+@media (min-width: 640px) {
+    .cart-modal { align-items: center; }
+}
+
+.cart-modal.hidden { display: none; }
+
+.cart-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(6px);
+}
+
+.cart-panel {
+    position: relative;
+    width: 100%;
+    max-width: 384px;
+    padding: 24px;
+    border-radius: 16px;
+    background: var(--obsidian-3);
+    border: 1px solid var(--obsidian
